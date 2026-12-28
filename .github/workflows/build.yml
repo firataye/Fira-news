@@ -1,0 +1,35 @@
+name: Build Fira News APK
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Unzip the app
+        run: unzip -q fira-news.zip -d app-src
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '11'
+
+      - name: Build APK
+        working-directory: app-src
+        env:
+          NEWS_API_KEY: ${{ secrets.NEWS_API_KEY }}
+        run: bash gradlew assembleDebug --no-daemon
+
+      - name: Publish APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app-src/app/build/outputs/apk/debug/app-debug.apk fira-news.apk
+          gh release create "v$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT" fira-news.apk --title "Fira News build $GITHUB_RUN_NUMBER"
