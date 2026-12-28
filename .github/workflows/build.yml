@@ -5,8 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip project
-        run: if [ -f NetsaTech-Kotlin.zip ]; then unzip -o NetsaTech-Kotlin.zip; fi
+      - name: Add missing files from zip
+        run: if [ -f NetsaTech-Kotlin.zip ]; then unzip -n NetsaTech-Kotlin.zip; fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
