@@ -38,4 +38,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: NetsaTech-AAB
-          path: Netsa Tech.aab
+          path: Netsa Tech.aab 
