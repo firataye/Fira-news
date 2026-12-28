@@ -4,12 +4,16 @@ Native Android app in Kotlin and Jetpack Compose. It reads posts and ad settings
 
 ## 1. Features
 - Full-screen splash image until posts load (1.5 to 8 seconds)
-- Posts with image, category and date, newest first
-- Tabs: Home, Online Jobs, Tech, Social
+- Top slider: the 5 newest posts as full-width images; swipe sideways, or they change every 4 seconds
+- Other posts: half image, half text (category, date, title, short description), all the same size
+- Slider and about 3 more news fit on the first screen (without native ads)
+- Article page ends with 5 more news (same category first)
+- Bottom menu: Home, Online Jobs, Tech, Social (full width, hidden on article pages)
+- Slim top header on all pages
 - Search by title, text or post code
 - Article page, full-screen image preview, link button with your own label
 - Menu: Refresh, About, Terms, Privacy, Contact
-- AdMob: app open, banner, interstitial, native
+- AdMob: app open, banner (above the bottom menu), interstitial, compact native (image left, text right)
 
 ## 2. Files
 | File | Purpose |
@@ -46,9 +50,13 @@ The workflow unzips the zip over the repository files. To change code, edit insi
 | `APP_ID` | Package name. Never change it after publishing |
 | `VERSION_CODE` | Whole number, raise for every Play update |
 | `VERSION_NAME` | Version users see |
-| `MAIN_COLOR` | Header, selected tab, buttons |
-| `DARK_COLOR` | Header shade, card stripe, titles |
+| `MAIN_COLOR` | Category label, buttons |
+| `DARK_COLOR` | Titles, card background without image |
 | `BACKGROUND_COLOR` | Screen background |
+| `HEADER_COLOR` | Top header. Empty = `MAIN_COLOR` |
+| `MENU_COLOR` | Bottom menu. Empty = `MAIN_COLOR` |
+| `STATUS_BAR_COLOR` | Phone bar at the top. Empty = `DARK_COLOR` |
+| `NAV_BAR_COLOR` | Phone bar at the bottom. Empty = `DARK_COLOR` |
 | `DATABASE_URL` | Firebase database address |
 | `DATABASE_NODE` | Folder for this app, for example `app17` |
 | `TEST_ADS` | `true` test ads, `false` live ads |
@@ -70,7 +78,7 @@ Path: `DATABASE_NODE/shikelaNews` and `DATABASE_NODE/newNews`.
 | Post code | `newsCode` or `code` |
 | Time | `timestamp`, `updatedAt`, `createdAtTimestamp` or `createdAt` |
 
-Tabs use the category: Online Jobs needs "job" or "online", Tech needs "tech", Social needs "social". The app name is ignored when matching.
+The bottom menu uses the category: Online Jobs needs "job" or "online", Tech needs "tech", Social needs "social". The app name is ignored when matching.
 
 ## 6. Ads (admin page)
 Path: `DATABASE_NODE/adManager`. After UPDATE, close and reopen the app.
@@ -84,6 +92,8 @@ Path: `DATABASE_NODE/adManager`. After UPDATE, close and reopen the app.
 | Interstitial Post Details | Full-screen ad on opening posts |
 | Native Post List / Post Details | List ads; middle and end of article |
 | App Open Start / Resume | Full-screen ad at start / return |
+
+To see the slider and 3 more news on the first screen, set Native Ad Index to 4 or more.
 
 With `TEST_ADS=true`, Google test IDs are always used. With `false`, the four ad unit IDs come from the admin page (an empty ID hides that ad), and `ADMOB_APP_ID` comes from the settings file. Rewarded ads are not supported.
 
@@ -116,7 +126,7 @@ Push notifications, video player, offline reading, dark mode.
 | No posts | Check `DATABASE_NODE` and read rules |
 | No ads | Check internet, Ad Status and switches |
 
-## 12. Menu pages (admin pages)
+## 12. Top menu pages (admin pages)
 | Menu | Database path | Admin page |
 |---|---|---|
 | About | `app17/about` | `adminabout.html` |
