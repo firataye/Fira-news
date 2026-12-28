@@ -16,6 +16,11 @@ jobs:
       - name: Unzip the app
         run: unzip -q fira-news.zip -d app-src
 
+      - name: Fix missing slider library
+        run: |
+          sed -i "s#implementation 'com.github.jama5262:CarouselView:1.2.2'#implementation('com.github.jama5262:CarouselView:1.2.2') { exclude group: 'com.romandanylyk' }\n    implementation 'com.github.romandanylyk:PageIndicatorView:v.1.0.3'#" app-src/app/build.gradle
+          grep -n "PageIndicatorView" app-src/app/build.gradle
+
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
