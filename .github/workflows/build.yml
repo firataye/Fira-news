@@ -1,46 +1,21 @@
-name: Build Fira News APK
-
-on:
-  push:
-  workflow_dispatch:
-
-permissions:
-  contents: write
-
+name: Build APK
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-
-      - name: Unzip the app
-        run: unzip -q fira-news.zip -d app-src
-
-      - name: Fix missing slider library
-        run: |
-          sed -i "s#implementation 'com.github.jama5262:CarouselView:1.2.2'#implementation('com.github.jama5262:CarouselView:1.2.2') { exclude group: 'com.romandanylyk' }\n    implementation 'com.github.romandanylyk:PageIndicatorView:v.1.0.3'#" app-src/app/build.gradle
-
-      - uses: actions/setup-java@v5
+      - uses: actions/checkout@v4
+      - name: Unzip project
+        run: if [ -f NetsaTech-Kotlin.zip ]; then unzip -o NetsaTech-Kotlin.zip; fi
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '11'
-
-      - name: Build APK
-        working-directory: app-src
-        env:
-          NEWS_API_KEY: ${{ secrets.NEWS_API_KEY }}
-        run: bash gradlew assembleDebug --no-daemon
-
-      - name: Rename APK
-        run: cp app-src/app/build/outputs/apk/debug/app-debug.apk fira-news.apk
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v6
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
         with:
-          name: fira-news-apk
-          path: fira-news.apk
-
-      - name: Publish release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create "v$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT" fira-news.apk --title "Fira News build $GITHUB_RUN_NUMBER"
+          gradle-version: '8.13'
+      - run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NetsaTech-APK
+          path: app/build/outputs/apk/debug/*.apk
