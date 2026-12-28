@@ -13,6 +13,7 @@ Native Android app in Kotlin and Jetpack Compose. It reads posts and ad settings
 - Search by title, text or post code
 - Article page, full-screen image preview, link button with your own label
 - Menu: Refresh, About, Terms, Privacy, Contact
+- Push notifications (Firebase Cloud Messaging); tapping one opens its post
 - AdMob: app open, banner (above the bottom menu), interstitial, compact native (image left, text right)
 
 ## 2. Files
@@ -23,6 +24,7 @@ Native Android app in Kotlin and Jetpack Compose. It reads posts and ad settings
 | `.github/workflows/build-apk.yml` | Builds the APK |
 | `icon.png` (required, or `s.png`) | Square app icon |
 | `splash.png` (required, or `s1.png`) | Tall start image |
+| `index.html` | Admin page for sending notifications (not part of the app) |
 
 Inside the zip:
 
@@ -31,6 +33,7 @@ Inside the zip:
 | `MainActivity.kt` | Screens and design |
 | `Data.kt` | Database and ad settings |
 | `Ads.kt` | AdMob ads |
+| `Push.kt` | Notifications |
 | `app/build.gradle.kts` | Reads the settings file, libraries |
 | `AndroidManifest.xml` | Permissions and app entry |
 
@@ -61,8 +64,10 @@ The workflow unzips the zip over the repository files. To change code, edit insi
 | `DATABASE_NODE` | Folder for this app, for example `app17` |
 | `TEST_ADS` | `true` test ads, `false` live ads |
 | `ADMOB_APP_ID` | AdMob app ID (has `~`) |
+| `FIREBASE_PROJECT_ID`, `FIREBASE_SENDER_ID`, `FIREBASE_API_KEY` | Firebase project, for notifications |
+| `FIREBASE_APP_ID` | Must match `APP_ID`; the list is in the settings file. `google-services.json` is not needed |
 
-The test APK adds `.kotlin` to `APP_ID`.
+The test APK uses the same `APP_ID` as the final app.
 
 ## 5. Posts (admin page)
 Path: `DATABASE_NODE/shikelaNews` and `DATABASE_NODE/newNews`.
@@ -115,7 +120,7 @@ With `TEST_ADS=true`, Google test IDs are always used. With `false`, the four ad
 - Never tap your own live ads.
 
 ## 10. Not included yet
-Push notifications, video player, offline reading, dark mode.
+Automatic notification for each new post, video player, offline reading, dark mode.
 
 ## 11. Problems
 | Problem | Fix |
@@ -135,3 +140,12 @@ Push notifications, video player, offline reading, dark mode.
 | Contact | `app17/social_links` | `contacts.html` |
 
 In `adminabout.html` and `adminterm.html`, choose app17 before saving.
+
+## 13. Push notifications
+The app listens to a topic with the same name as `DATABASE_NODE` (for example `app17`).
+
+1. Firebase Console, project `besuad` → **Project settings → Service accounts → Generate new private key**.
+2. Open `index.html` in Chrome.
+3. Choose the key file, choose a post or write a message, and press **Send**.
+
+The key is read only while the page is open and is not saved. Keep the key file private: never upload it to GitHub or a website, and never put it inside `index.html`. Anyone with it can control parts of your Firebase project. Use it only on your own device.
