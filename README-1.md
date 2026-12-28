@@ -8,7 +8,7 @@ Native Android app in Kotlin and Jetpack Compose. It reads posts and ad settings
 - Tabs: Home, Online Jobs, Tech, Social
 - Search by title, text or post code
 - Article page, full-screen image preview, link button with your own label
-- Menu: Refresh, About, Terms, Privacy
+- Menu: Refresh, About, Terms, Privacy, Contact
 - AdMob: app open, banner, interstitial, native
 
 ## 2. Files
@@ -17,8 +17,8 @@ Native Android app in Kotlin and Jetpack Compose. It reads posts and ad settings
 | `NetsaTech-Kotlin.zip` | All app code |
 | `app-config.properties` | Settings for each app (outside the zip) |
 | `.github/workflows/build-apk.yml` | Builds the APK |
-| `icon.png` (optional) | Square app icon |
-| `splash.png` (optional) | Tall start image |
+| `icon.png` (required, or `s.png`) | Square app icon |
+| `splash.png` (required, or `s1.png`) | Tall start image |
 
 Inside the zip:
 
@@ -29,7 +29,6 @@ Inside the zip:
 | `Ads.kt` | AdMob ads |
 | `app/build.gradle.kts` | Reads the settings file, libraries |
 | `AndroidManifest.xml` | Permissions and app entry |
-| `about.txt`, `terms.txt` | About and Terms text |
 
 ## 3. Build and install
 1. Upload the zip and `app-config.properties` to the main page of the repository.
@@ -92,7 +91,7 @@ With `TEST_ADS=true`, Google test IDs are always used. With `false`, the four ad
 - [ ] `APP_NAME`, `APP_ID`, versions, colors
 - [ ] `DATABASE_NODE`, posts, `adManager`, `privacyPolicy/content`
 - [ ] `icon.png`, `splash.png`
-- [ ] About and Terms text
+- [ ] About, Terms, Privacy and Contact in the admin pages
 - [ ] AdMob IDs
 
 ## 8. Before Google Play
@@ -106,7 +105,7 @@ With `TEST_ADS=true`, Google test IDs are always used. With `false`, the four ad
 - Never tap your own live ads.
 
 ## 10. Not included yet
-Push notifications, video player, Contact page, offline reading, dark mode.
+Push notifications, video player, offline reading, dark mode.
 
 ## 11. Problems
 | Problem | Fix |
@@ -116,3 +115,13 @@ Push notifications, video player, Contact page, offline reading, dark mode.
 | App not installed | Uninstall the old test app |
 | No posts | Check `DATABASE_NODE` and read rules |
 | No ads | Check internet, Ad Status and switches |
+
+## 12. Menu pages (admin pages)
+| Menu | Database path | Admin page |
+|---|---|---|
+| About | `app17/about` | `adminabout.html` |
+| Terms | `app17/terms` | `adminterm.html` |
+| Privacy | `app17/privacyPolicy/content` | `editprivacy.html` |
+| Contact | `app17/social_links` | `contacts.html` |
+
+In `adminabout.html` and `adminterm.html`, choose app17 before saving.
