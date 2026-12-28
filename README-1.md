@@ -3,7 +3,7 @@
 Native Android app in Kotlin and Jetpack Compose. It reads posts and ad settings from Firebase Realtime Database. One code base can be used for different apps.
 
 ## 1. Features
-- Full-screen splash image until posts load (1.5 to 8 seconds)
+- Full-screen splash image with a loading ring (0.7 to 8 seconds); saved news show at once on later starts
 - Top slider: the 5 newest posts as full-width images; swipe sideways, or they change every 4 seconds
 - Other posts: half image, half text (category, date, title, short description), all the same size
 - Slider and about 3 more news fit on the first screen (without native ads)
@@ -24,6 +24,7 @@ Native Android app in Kotlin and Jetpack Compose. It reads posts and ad settings
 | `.github/workflows/build-apk.yml` | Builds the APK |
 | `icon.png` (required, or `s.png`) | Square app icon |
 | `splash.png` (required, or `s1.png`) | Tall start image |
+| `s2.png` (optional) | Logo shown in notifications and, as a white shape, in the status bar. Use a transparent background |
 | `index.html` | Admin page for sending notifications (not part of the app) |
 
 Inside the zip:
@@ -120,7 +121,7 @@ With `TEST_ADS=true`, Google test IDs are always used. With `false`, the four ad
 - Never tap your own live ads.
 
 ## 10. Not included yet
-Automatic notification for each new post, video player, offline reading, dark mode.
+Automatic notification for each new post, video player, full offline reading, dark mode.
 
 ## 11. Problems
 | Problem | Fix |
@@ -142,10 +143,14 @@ Automatic notification for each new post, video player, offline reading, dark mo
 In `adminabout.html` and `adminterm.html`, choose app17 before saving.
 
 ## 13. Push notifications
-The app listens to a topic with the same name as `DATABASE_NODE` (for example `app17`).
+The app listens to a topic with the same name as `DATABASE_NODE` (for example `app17`), and to `all-apps` ("Send to all my apps").
+
+For a wide picture, use an `https` image link, about 1024 × 512 (2:1) and under 1 MB. Keep important words away from the top and bottom edges. The pop-up style depends on the phone. On Samsung choose **Settings → Notifications → Notification pop-up style → Detailed**.
+
+`s2.png` is the colored logo in the notification. The tiny status bar icon is the same logo as a white shape, because Android draws no colors there.
 
 1. Firebase Console, project `besuad` → **Project settings → Service accounts → Generate new private key**.
 2. Open `index.html` in Chrome.
-3. Choose the key file, choose a post or write a message, and press **Send**.
+3. Choose the key file (or paste its text), choose a post or write a message, and press **Send**.
 
-The key is read only while the page is open and is not saved. Keep the key file private: never upload it to GitHub or a website, and never put it inside `index.html`. Anyone with it can control parts of your Firebase project. Use it only on your own device.
+Tick "Remember the key on this phone" to choose the file only once ("Forget saved key" removes it). Without the tick the key is not saved. Keep the key file private: never upload it to GitHub or a website, and never put it inside `index.html`. Anyone with it can control parts of your Firebase project. Use it only on your own device.
